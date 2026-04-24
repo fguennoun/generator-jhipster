@@ -2,6 +2,7 @@ import assert from 'node:assert';
 import { randomInt } from 'node:crypto';
 import { isAbsolute, join } from 'node:path';
 import { mock } from 'node:test';
+import { pathToFileURL } from 'node:url';
 
 import type { BaseGenerator as YeomanGenerator, GetGeneratorConstructor } from '@yeoman/types';
 import { merge, snakeCase } from 'lodash-es';
@@ -358,7 +359,9 @@ class JHipsterRunContext extends RunContext<BaseCoreGenerator> {
     return super.withMockedGenerators(generators).onEnvironment(env => {
       for (const gen of generators.filter(gen => gen.startsWith('jhipster:'))) {
         const meta = (env as any).store.getMeta(gen);
-        meta!.importModule = () => import(getGenerator(gen));
+        const genPath = getGenerator(gen);
+        const genUrl = isAbsolute(genPath) ? pathToFileURL(genPath).href : genPath;
+        meta!.importModule = () => import(genUrl);
       }
     });
   }

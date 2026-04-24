@@ -11,7 +11,8 @@ export function prepareEntity(entity: JavaEntity, application: JavaApplication) 
   mutateData(entity, {
     __override__: false,
     entityJavaPackageFolder: ({ entityPackage }) => (entityPackage ? `${entityPackage.replace(/\./g, '/')}/` : ''),
-    entityAbsoluteFolder: ({ entityJavaPackageFolder }) => normalizePathEnd(path.join(packageFolder, entityJavaPackageFolder!)),
+    entityAbsoluteFolder: ({ entityJavaPackageFolder }) =>
+      normalizePathEnd(path.posix.join(packageFolder.replaceAll('\\', '/'), (entityJavaPackageFolder ?? '').replaceAll('\\', '/'))),
     entityAbsolutePackage: ({ entityPackage }) => (entityPackage ? [packageName, entityPackage].join('.') : packageName),
     entityAbsoluteClass: ({ entityAbsolutePackage, persistClass }) => `${entityAbsolutePackage}.domain.${persistClass}`,
     entityJavadoc: ({ documentation }) => (documentation ? formatDocAsJavaDoc(documentation) : documentation),

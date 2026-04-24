@@ -95,8 +95,13 @@ export default class BaseSimpleApplicationBootstrapGenerator extends BaseSimpleA
       },
       loadDefaults({ application, applicationDefaults }) {
         let { applyDefaults } = this.options;
+        const { reproducibleTests } = this.options;
         applyDefaults ??= getConfigWithDefaults as any;
-        applicationDefaults(applyDefaults!(application));
+        const defaults = applyDefaults!(application) as any;
+        if (reproducibleTests) {
+          delete defaults.autoCrlf;
+        }
+        applicationDefaults(defaults);
       },
     });
   }

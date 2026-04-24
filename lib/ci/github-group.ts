@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, isAbsolute, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import type { GitHubMatrixGroup } from './github-matrix.ts';
 import { getUnknownGitHubMatrixGroupProperties } from './github-matrix.ts';
@@ -20,7 +21,9 @@ export const getGithubSamplesGroup = async (
   const samplesFolderContent = await getGithubSamplesGroups(samplesGroupFolder, true);
   const groupExt = ['js', 'ts', 'json'].find(ext => samplesFolderContent.includes(`${group}.${ext}`));
   if (groupExt === 'js' || groupExt === 'ts') {
-    const jsGroup: { default: GitHubMatrixGroup } = await import(join(samplesGroupFolder, `${group}.${groupExt}`));
+    const importPath = join(samplesGroupFolder, `${group}.${groupExt}`);
+    const importUrl = isAbsolute(importPath) ? pathToFileURL(importPath).href : importPath;
+    const jsGroup: { default: GitHubMatrixGroup } = await import(importUrl);
     samples = Object.fromEntries(Object.entries(jsGroup.default).map(([sample, value]) => [sample, { ...value, 'samples-group': group }]));
   } else if (groupExt === 'json') {
     const jsonFile = await readFile(join(samplesGroupFolder, `${group}.json`));

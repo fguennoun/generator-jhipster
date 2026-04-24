@@ -45,7 +45,10 @@ export default class UpdateGeneratorsGenerator extends BaseCoreGenerator {
             return [];
           }
           const parts = namespace.split(':').length;
-          const relativePath = this.relativeDir(this.templatePath('../../../generators/'), dirname(generator));
+          const relativePath = this.relativeDir(
+            this.templatePath('../../../generators/').replaceAll('\\', '/'),
+            dirname(generator).replaceAll('\\', '/'),
+          );
 
           const generateImport = (key: string): string =>
             `${/[:-]/.test(key) ? `'${key}'` : key}: import('./${relativePath}generator.ts').default;`;
