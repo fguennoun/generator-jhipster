@@ -116,6 +116,9 @@ management:
 <% if (databaseMigrationLiquibase) { -%>
           - liquibase
 <% } -%>
+<% if (databaseMigrationFlyway) { -%>
+          - flyway
+<% } -%>
   endpoint:
     health:
       show-details: when_authorized

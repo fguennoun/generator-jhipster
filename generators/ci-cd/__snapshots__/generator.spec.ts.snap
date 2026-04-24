@@ -107,6 +107,7 @@ exports[`generator - ci-cd cli with multiples values should match context snapsh
   "dasherizedBaseName": "jhipster",
   "databaseMigration": "liquibase",
   "databaseMigrationAny": true,
+  "databaseMigrationFlyway": false,
   "databaseMigrationLiquibase": true,
   "databaseMigrationNo": false,
   "databaseType": "sql",

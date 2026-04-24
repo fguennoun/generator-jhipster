@@ -128,6 +128,8 @@ type GeneratorsByNamespace = {
   languages: import('./languages/generator.ts').default;
   'jhipster:languages': import('./languages/generator.ts').default;
   'jhipster:languages:bootstrap': import('./languages/generators/bootstrap/generator.ts').default;
+  flyway: import('./flyway/generator.ts').default;
+  'jhipster:flyway': import('./flyway/generator.ts').default;
   liquibase: import('./liquibase/generator.ts').default;
   'jhipster:liquibase': import('./liquibase/generator.ts').default;
   'project-name': import('./project-name/generator.ts').default;

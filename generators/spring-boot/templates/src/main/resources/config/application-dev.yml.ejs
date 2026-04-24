@@ -186,6 +186,12 @@ spring:
     url: <%- devJdbcUrl %>
   <%_ } _%>
 <%_ } _%>
+<%_ if (databaseMigrationFlyway) { _%>
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    clean-disabled: false
+<%_ } _%>
 <%_ if (generateUserManagement) { _%>
   mail:
     host: localhost

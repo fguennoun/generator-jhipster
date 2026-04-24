@@ -51,6 +51,7 @@ exports[`generator - spring-boot:bootstrap bootstrapping default config should p
   "dasherizedBaseName": "jhipster",
   "databaseMigration": "liquibase",
   "databaseMigrationAny": true,
+  "databaseMigrationFlyway": false,
   "databaseMigrationLiquibase": true,
   "databaseMigrationNo": false,
   "databaseType": "sql",

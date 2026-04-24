@@ -620,6 +620,21 @@ exports[`generator - generate-blueprint with all option should match snapshot 1`
   "generators/export-jdl/templates/template-file-export-jdl.ejs": {
     "stateCleared": "modified",
   },
+  "generators/flyway/command.js": {
+    "stateCleared": "modified",
+  },
+  "generators/flyway/generator.js": {
+    "stateCleared": "modified",
+  },
+  "generators/flyway/generator.spec.js": {
+    "stateCleared": "modified",
+  },
+  "generators/flyway/index.js": {
+    "stateCleared": "modified",
+  },
+  "generators/flyway/templates/template-file-flyway.ejs": {
+    "stateCleared": "modified",
+  },
   "generators/generate-blueprint/command.js": {
     "stateCleared": "modified",
   },

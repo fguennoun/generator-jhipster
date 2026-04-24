@@ -137,9 +137,11 @@ export default class BootstrapGenerator extends SpringBootApplicationGenerator {
               SPRING_DATASOURCE_PASSWORD: application.prodDatabasePassword,
             });
           }
-          mutateData(dockerApplicationEnvironment as any, {
-            SPRING_LIQUIBASE_URL: jdbcUrl,
-          });
+          if (application.databaseMigrationLiquibase) {
+            mutateData(dockerApplicationEnvironment as any, {
+              SPRING_LIQUIBASE_URL: jdbcUrl,
+            });
+          }
         } else if (application.databaseTypeMongodb) {
           const mongodbUri = `mongodb://mongodb:27017/${application.baseName}`;
           mutateData(dockerApplicationEnvironment as any, {

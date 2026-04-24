@@ -99,6 +99,12 @@ spring:
   liquibase:
     contexts: test
 <%_ } _%>
+<%_ if (databaseMigrationFlyway) { _%>
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    clean-disabled: false
+<%_ } _%>
   jackson<%- springBoot4 ? '2' : '' %>:
     serialization:
       write-durations-as-timestamps: false

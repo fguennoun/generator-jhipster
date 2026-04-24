@@ -64,7 +64,12 @@ export default class SqlGenerator extends BaseApplicationGenerator<
   get composing() {
     return this.asComposingTaskGroup({
       async composing() {
-        await this.composeWithJHipster('jhipster:spring-boot:liquibase');
+        const { databaseMigration } = this.jhipsterConfigWithDefaults as any;
+        if (databaseMigration === 'flyway') {
+          await this.composeWithJHipster('jhipster:flyway');
+        } else if (databaseMigration !== 'no') {
+          await this.composeWithJHipster('jhipster:spring-boot:liquibase');
+        }
       },
     });
   }

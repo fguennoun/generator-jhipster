@@ -54,6 +54,7 @@ describe('lookupGeneratorsNamespaces', () => {
   "entities",
   "entity",
   "export-jdl",
+  "flyway",
   "generate-blueprint",
   "generate-blueprint:bootstrap",
   "generate-blueprint:local",

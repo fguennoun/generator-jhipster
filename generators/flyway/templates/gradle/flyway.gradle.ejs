@@ -1,0 +1,17 @@
+<%#
+ Copyright 2013-2026 the original author or authors from the JHipster project.
+ Licensed under the Apache License, Version 2.0 (the "License").
+-%>
+dependencies {
+    implementation "org.flywaydb:flyway-core"
+<%_ if (prodDatabaseTypeMysql || prodDatabaseTypeMariadb) { _%>
+    implementation "org.flywaydb:flyway-mysql"
+<%_ } else if (prodDatabaseTypeMssql) { _%>
+    implementation "org.flywaydb:flyway-sqlserver"
+<%_ } else if (prodDatabaseType === 'postgresql') { _%>
+    implementation "org.flywaydb:flyway-database-postgresql"
+<%_ } else if (prodDatabaseType === 'oracle') { _%>
+    implementation "org.flywaydb:flyway-database-oracle"
+<%_ } _%>
+}
+

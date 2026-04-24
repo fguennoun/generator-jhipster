@@ -1,0 +1,13 @@
+<%#
+ Copyright 2013-2026 the original author or authors from the JHipster project.
+ Licensed under the Apache License, Version 2.0 (the "License").
+-%>
+# ===================================================================
+# Spring Boot configuration used for Flyway integration tests.
+# ===================================================================
+spring:
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    clean-disabled: false
+

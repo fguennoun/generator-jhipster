@@ -185,8 +185,9 @@ export type Application<E extends BaseApplicationEntity = Entity> = Command['App
     skipFakeData: boolean;
     skipCheckLengthOfIdentifier: boolean;
 
-    databaseMigration: string;
+    databaseMigration: 'liquibase' | 'flyway' | 'no';
     databaseMigrationLiquibase: boolean;
+    databaseMigrationFlyway: boolean;
 
     communicationSpringWebsocket: boolean;
     requiresDeleteAllUsers: boolean;

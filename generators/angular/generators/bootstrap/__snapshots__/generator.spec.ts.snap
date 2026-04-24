@@ -79,6 +79,7 @@ exports[`generator - angular:bootstrap bootstrapping default config should prepa
   "dasherizedBaseName": "jhipster",
   "databaseMigration": "liquibase",
   "databaseMigrationAny": true,
+  "databaseMigrationFlyway": false,
   "databaseMigrationLiquibase": true,
   "databaseMigrationNo": false,
   "databaseType": "sql",

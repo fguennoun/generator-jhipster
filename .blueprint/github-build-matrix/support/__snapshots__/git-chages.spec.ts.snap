@@ -456,6 +456,30 @@ exports[`git-changes generators/export-jdl/index.ts should match changes snapsho
 }
 `;
 
+exports[`git-changes generators/flyway/index.ts should match changes snapshot 1`] = `
+{
+  "angular": false,
+  "angularWorkflow": false,
+  "base": false,
+  "ci": false,
+  "client": false,
+  "common": false,
+  "devBlueprint": false,
+  "devserverWorkflow": false,
+  "e2e": false,
+  "generateBlueprint": false,
+  "graalvm": false,
+  "java": false,
+  "react": false,
+  "reactWorkflow": false,
+  "sonarPr": false,
+  "springBootDefaults": false,
+  "vue": false,
+  "vueWorkflow": false,
+  "workspaces": false,
+}
+`;
+
 exports[`git-changes generators/generate-blueprint/index.ts should match changes snapshot 1`] = `
 {
   "angular": false,

@@ -1,0 +1,82 @@
+<%#
+ Copyright 2013-2026 the original author or authors from the JHipster project.
+
+ This file is part of the JHipster project, see https://www.jhipster.tech/
+ for more information.
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-%>
+-- Added the entity <%- entity.entityClass %>.
+CREATE TABLE <%- entity.entityTableName %> (
+<%_ for (const field of fields) { _%>
+    <%- field.columnName %> <%- field.columnType %>
+  <%_ if (field.id) { _%> NOT NULL
+  <%_ } else if (field.columnRequired) { _%> NOT NULL
+  <%_ } _%>,
+  <%_ if (field.shouldCreateContentType) { _%>
+    <%- field.columnName %>_content_type VARCHAR(255),
+  <%_ } _%>
+<%_ } _%>
+<%_ for (const relationship of relationships) { _%>
+  <%_ if ((relationship.relationshipType === 'many-to-one' || (relationship.relationshipType === 'one-to-one' && relationship.ownerSide)) && !relationship.id) { _%>
+    <%_ for (const idField of relationship.otherEntity.primaryKey.fields) { _%>
+    <%- relationship.columnName %>_<%- idField.columnName %> <%- idField.columnType %>,
+    <%_ } _%>
+  <%_ } _%>
+<%_ } _%>
+    PRIMARY KEY (<%- entity.primaryKey.fields.map(f => f.columnName).join(', ') %>)
+);
+<%_ for (const relationship of relationships) { _%>
+  <%_ if ((relationship.relationshipType === 'many-to-one' || (relationship.relationshipType === 'one-to-one' && relationship.ownerSide)) && !relationship.id) { _%>
+    <%_ for (const idField of relationship.otherEntity.primaryKey.fields) { _%>
+
+ALTER TABLE <%- entity.entityTableName %>
+    ADD CONSTRAINT fk_<%- entity.entityTableName %>_<%- relationship.columnName %>_<%- idField.columnName %>
+    FOREIGN KEY (<%- relationship.columnName %>_<%- idField.columnName %>)
+    REFERENCES <%- relationship.otherEntityTableName %> (<%- idField.columnName %>);
+    <%_ } _%>
+  <%_ } _%>
+<%_ } _%>
+<%_ for (const relationship of relationships) { _%>
+  <%_ if (relationship.relationshipType === 'many-to-many' && relationship.ownerSide) { _%>
+
+CREATE TABLE <%- relationship.joinTable.name %> (
+    <%_ for (const idField of entity.primaryKey.fields) { _%>
+    <%- relationship.columnName %>_<%- idField.columnName %> <%- idField.columnType %> NOT NULL,
+    <%_ } _%>
+    <%_ for (const idField of relationship.otherEntity.primaryKey.fields) { _%>
+    <%- relationship.otherEntityName %>_<%- idField.columnName %> <%- idField.columnType %> NOT NULL,
+    <%_ } _%>
+    PRIMARY KEY (
+    <%_ for (const idField of entity.primaryKey.fields) { _%><%- relationship.columnName %>_<%- idField.columnName %>, 
+    <%_ } _%>
+    <%_ for (const idField of relationship.otherEntity.primaryKey.fields) { _%><%- relationship.otherEntityName %>_<%- idField.columnName %>
+    <%_ } _%>)
+);
+
+ALTER TABLE <%- relationship.joinTable.name %>
+    ADD CONSTRAINT fk_<%- relationship.joinTable.name %>_<%- relationship.columnName %>
+    FOREIGN KEY (
+    <%_ for (const idField of entity.primaryKey.fields) { _%><%- relationship.columnName %>_<%- idField.columnName %>
+    <%_ } _%>)
+    REFERENCES <%- entity.entityTableName %> (<%- entity.primaryKey.fields.map(f => f.columnName).join(', ') %>);
+
+ALTER TABLE <%- relationship.joinTable.name %>
+    ADD CONSTRAINT fk_<%- relationship.joinTable.name %>_<%- relationship.otherEntityName %>
+    FOREIGN KEY (
+    <%_ for (const idField of relationship.otherEntity.primaryKey.fields) { _%><%- relationship.otherEntityName %>_<%- idField.columnName %>
+    <%_ } _%>)
+    REFERENCES <%- relationship.otherEntityTableName %> (<%- relationship.otherEntity.primaryKey.fields.map(f => f.columnName).join(', ') %>);
+  <%_ } _%>
+<%_ } _%>
+

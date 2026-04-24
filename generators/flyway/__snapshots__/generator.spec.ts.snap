@@ -1,0 +1,83 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`generator - flyway with defaults options (postgresql, maven) should call source snapshot 1`] = `
+{
+  "addMainLog": [
+    {
+      "level": "WARN",
+      "name": "org.flywaydb",
+    },
+  ],
+  "addMavenDependency": [
+    [
+      {
+        "artifactId": "flyway-core",
+        "groupId": "org.flywaydb",
+      },
+      {
+        "artifactId": "flyway-database-postgresql",
+        "groupId": "org.flywaydb",
+      },
+    ],
+  ],
+  "addTestLog": [
+    {
+      "level": "WARN",
+      "name": "org.flywaydb",
+    },
+  ],
+}
+`;
+
+exports[`generator - flyway with defaults options (postgresql, maven) should match files snapshot 1`] = `
+{
+  ".yo-rc.json": {
+    "stateCleared": "modified",
+  },
+  "src/main/resources/db/migration/V00000000000001__initial_schema.sql": {
+    "stateCleared": "modified",
+  },
+  "src/test/resources/config/application.yml": {
+    "stateCleared": "modified",
+  },
+}
+`;
+
+exports[`generator - flyway with mysql and gradle should call source snapshot 1`] = `
+{
+  "addMainLog": [
+    {
+      "level": "WARN",
+      "name": "org.flywaydb",
+    },
+  ],
+  "addTestLog": [
+    {
+      "level": "WARN",
+      "name": "org.flywaydb",
+    },
+  ],
+  "applyFromGradle": [
+    {
+      "script": "gradle/flyway.gradle",
+    },
+  ],
+}
+`;
+
+exports[`generator - flyway with mysql and gradle should match files snapshot 1`] = `
+{
+  ".yo-rc.json": {
+    "stateCleared": "modified",
+  },
+  "gradle/flyway.gradle": {
+    "stateCleared": "modified",
+  },
+  "src/main/resources/db/migration/V00000000000001__initial_schema.sql": {
+    "stateCleared": "modified",
+  },
+  "src/test/resources/config/application.yml": {
+    "stateCleared": "modified",
+  },
+}
+`;

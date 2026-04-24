@@ -53,6 +53,7 @@ exports[`generator - server:bootstrap bootstrapping default config should prepar
   "dasherizedBaseName": "jhipster",
   "databaseMigration": "liquibase",
   "databaseMigrationAny": true,
+  "databaseMigrationFlyway": false,
   "databaseMigrationLiquibase": true,
   "databaseMigrationNo": false,
   "databaseType": "sql",

@@ -191,16 +191,27 @@ const command = {
       },
     },
     databaseMigration: {
-      description: 'Database migration',
+      description: 'Database migration tool',
       cli: {
         type: String,
       },
+      prompt: gen => ({
+        type: 'select',
+        message: `Which ${chalk.yellow('*database migration*')} tool would you like to use?`,
+        when: ({ databaseType }) => (databaseType ?? gen.jhipsterConfigWithDefaults.databaseType) === 'sql',
+        choices: [
+          { value: 'liquibase', name: 'Liquibase (default - XML changelogs, full JHipster support)' },
+          { value: 'flyway', name: 'Flyway (SQL migrations, simpler syntax)' },
+          { value: 'no', name: 'No migration tool' },
+        ],
+        default: () => gen.jhipsterConfigWithDefaults.databaseMigration ?? 'liquibase',
+      }),
       jdl: {
         type: 'string',
         tokenType: 'NAME',
         tokenValuePattern: ALPHANUMERIC_PATTERN,
       },
-      choices: ['liquibase', 'no'],
+      choices: ['liquibase', 'flyway', 'no'],
       scope: 'storage',
     },
     graalvmSupport: {
